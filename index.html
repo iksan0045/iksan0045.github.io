@@ -3,76 +3,721 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Muhamad Ikhsan | Game Developer Portofolio</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Muhamad Ikhsan | Unity Developer & Technical Artist Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0b0f19;
+            --bg-secondary: #131a2a;
+            --bg-card: #161f33;
+            --bg-card-hover: #1c2740;
+            --accent-primary: #38bdf8;
+            --accent-secondary: #818cf8;
+            --accent-highlight: #10b981;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --border-color: rgba(148, 163, 184, 0.15);
+            --gradient-hero: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(11, 15, 25, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.25rem;
+            background: var(--gradient-hero);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.75rem;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-primary);
+        }
+
+        /* Hero Header */
+        header {
+            position: relative;
+            padding: 6rem 5% 5rem;
+            text-align: center;
+            background: radial-gradient(circle at top center, rgba(56, 189, 248, 0.14) 0%, rgba(11, 15, 25, 0) 65%);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            color: var(--accent-primary);
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            margin-bottom: 1.25rem;
+            text-transform: uppercase;
+        }
+
+        header h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.25rem, 5vw, 3.75rem);
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.02em;
+        }
+
+        header h1 span {
+            background: var(--gradient-hero);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-roles {
+            font-size: clamp(1.05rem, 2vw, 1.3rem);
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        .hero-subtitle {
+            max-width: 680px;
+            margin: 0 auto 2rem;
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.65rem 1.35rem;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--gradient-hero);
+            color: #0b0f19;
+            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 22px rgba(56, 189, 248, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--accent-primary);
+            transform: translateY(-2px);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4.5rem 5%;
+        }
+
+        .section-header {
+            margin-bottom: 2.75rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        /* Featured Experience Card (PLACE Technologies) */
+        .featured-project {
+            background: linear-gradient(145deg, #162138 0%, #111827 100%);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 16px;
+            padding: 2.25rem;
+            margin-bottom: 3.5rem;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .featured-project::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-hero);
+        }
+
+        .featured-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-highlight);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            padding: 0.3rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .featured-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .featured-header h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.65rem;
+            color: var(--text-primary);
+        }
+
+        .featured-role {
+            color: var(--accent-primary);
+            font-weight: 600;
+            font-size: 1rem;
+            margin-top: 0.25rem;
+        }
+
+        .featured-content p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            font-size: 0.98rem;
+        }
+
+        .featured-highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .highlight-item {
+            background: rgba(11, 15, 25, 0.55);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1rem;
+        }
+
+        .highlight-item strong {
+            display: block;
+            color: var(--text-primary);
+            font-size: 0.92rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .highlight-item span {
+            color: var(--text-secondary);
+            font-size: 0.86rem;
+            display: block;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(56, 189, 248, 0.45);
+            background: var(--bg-card-hover);
+        }
+
+        .project-image-wrapper {
+            width: 100%;
+            height: 200px;
+            background: #0f172a;
+            overflow: hidden;
+            position: relative;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .project-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .project-card:hover .project-image-wrapper img {
+            transform: scale(1.05);
+        }
+
+        .no-image-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            gap: 0.5rem;
+        }
+
+        .project-body {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .project-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        .project-desc {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-top: auto;
+            padding-top: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .tag {
+            font-size: 0.76rem;
+            font-weight: 500;
+            padding: 0.25rem 0.65rem;
+            border-radius: 6px;
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent-primary);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .project-links {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .project-links .btn {
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+            flex: 1;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: 3.5rem 5%;
+            text-align: center;
+        }
+
+        footer h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        footer p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .copyright {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 640px) {
+            .nav-links {
+                display: none;
+            }
+            .featured-project {
+                padding: 1.5rem;
+            }
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
+
+    <nav>
+        <a href="#" class="nav-brand">MI.DEV</a>
+        <div class="nav-links">
+            <a href="#experience">Experience</a>
+            <a href="#projects">Game Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
     <header>
-        <h1>WELCOME TO MY PORTFOLIO</h1>
-        <p>Muhamad Ikhsan</p> <p> Game Developer | Technical Artist | Unity Developer</p>
-        <p>This is a collection of game projects I have worked on.</p>
+        <div class="hero-badge">Available for Opportunities</div>
+        <h1>Hi, I'm <span>Muhamad Ikhsan</span></h1>
+        <p class="hero-roles">Unity Developer • Technical Artist • Game Programmer</p>
+        <p class="hero-subtitle">
+            Specializing in interactive 3D web simulations, multiplayer gameplay systems, shader/VFX optimization, and real-time Unity experiences.
+        </p>
+        <div class="hero-actions">
+            <a href="#experience" class="btn btn-primary">Explore My Work</a>
+            <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+        </div>
     </header>
 
-    <section id="projects">
-        <h2>My Game Projects</h2>
-        <div class="project">
-            <h3>Mobile Summoner released by WisGames</h3>
-            <p>This game is a side-scrolling 2D adventure where players assume the role of a summoner, wielding the power to call forth heroes from various races and classes to battle against an opposing summoner. The objective is to strategically summon and deploy these heroes to defeat enemy forces.</p>
-            <p> As a Unity developer on this project, I was responsible for developing the gameplay mechanics, creating unique VFX and SFX, and synchronizing online data with the game’s trough API and developing with Multiplayer service like Photon. Unfortunately, the game is no longer available due to inactive servers.</p>
-            <a href="https://play.google.com/store/apps/details?id=com.wisgames.mobilesummoners" target="_blank" class="buttonproject">View Project</a>
-            <a href="https://www.youtube.com/watch?v=gsYuRqNem-A&list=PL2JQX8lTwWPtwQrBN8OXYdvAW9_LIyXVR&index=126" target="_blank"class="buttonmail">Project preview</a>
-            <img src="images/mobilesummoners.png" alt="Screenshot of Game Title 1">
-        </div>
-        <div class="project">
-            <h3>The Peak (Self Project)</h3>
-            <p>this is a 2D platformer game that you play as stone to reach the peak, with trajectory control, collect any element you found and use it.</p>
-            <a href="https://gostheddev.itch.io/the-peak" target="_blank"class="buttonproject">View Project</a>
-            <img src="images/thepeak.jpg" alt="Screenshot of Game Title 1">
-        </div>
-        <div class="project">
-            <h3>Fall of Bali by SengkalaDev</h3>
-            <p>Fall of Bali is a historical strategy set in Bali set around 19th century. Divided in many kingdoms after fall of Bali Empire, Bali has fall in warring era for nearly 2 centuries and now the threat of imperialism come. With all your kingdom potential, can you survive and win this era?.</p>
-            <p>In this project, I contributed to various aspects of the game, including core gameplay mechanics, audio systems, AI unit development, and state event management, among others.</p>
-            <a href="https://store.steampowered.com/app/2105440/Fall_of_Bali/" target="_blank"class="buttonproject">View Project</a>
-            <img src="images/fallofbali.jpg" alt="Screenshot of Game Title 1">
-        </div>
-        <div class="project">
-            <h3>Temukung:Cultivation in Drylands</h3>
-            <p>Live on driest land in Indonesia, The Timorese adapted this difficult situation with corn’s cultivation, but the imperialism created disruption in Timor. Now get ready to manage Timor’s farming as Temukung and face many difficult situations in Timor from middle 19th century until World War II.</p>
-            <p>In this project, I contributed to various aspects of the game, developing core gameplay mechanics, audio systems, AI unit development, and state event management, among others.</p>
-            <a href="https://store.steampowered.com/app/2892820/TemukungCultivation_in_Drylands/" target="_blank"class="buttonproject">View Project</a>
-            <img src="images/temukung.jpg" alt="Screenshot of Game Title 1">
-        </div>
-        <div class="project">
-            <h3>Card Game</h3>
-            <p>A board card multiplayer game that allows players to join rooms and compete with others for fun, winning non-profit chips without any gambling involved.</p>
-            <p>In this project, I contributed to various game aspects, including developing core gameplay mechanics, audio systems, a history system feature, and a pop-up API-based feature, as well as implementing multiplayer services with Photon Fusion. I also worked with APIs to manage game data for game functionality.</p>
-        </div>
-        <div class="project">
-            <h3>Hyper Casual game’s (Non standalone Game)</h3>
-            <p>I worked on a WebGL game that is included in an app featuring various hyper-casual games. </p>
-            <p>In this project, I contributed to various game aspects, including developing core gameplay mechanics,visual effects,  and a pop-up API-based feature.</p>
-            <a href="https://play.google.com/store/apps/details?id=com.wiswis" target="_blank"class="buttonproject">View Project</a>
-            <img src="images/kittycat.jpeg" alt="Screenshot of Game Title 1">
-        </div>
-        <div class="project">
-            <h3>Seven Times To Die </h3>
-            <p>I worked on a Roguelike Deck Building game to implement Multiplayer Mode with Photon Fusion 2. </p>
-            <p>I was developed multiplayer feature same as single player mode likes Player Movement, Input Syncrhonization, Enemy AI, Player Ability's and Spells, also Worked on Synchronize Boss battle</p>
-            <a href="https://store.steampowered.com/app/3090830/Seven_Times_To_Die/" target="_blank"class="buttonproject">View Project</a>
-            <img src="images/sttd.jpg" alt="Screenshot of Game Title 1">
-        </div>
-        
-    </section>
+    <main class="container">
+        <!-- Work Experience / Featured 3D Platform -->
+        <section id="experience">
+            <div class="section-header">
+                <h2>Featured Industry Experience</h2>
+                <p>Interactive 3D simulation & architectural visualization platform built with Unity.</p>
+            </div>
 
-    <footer>
-        <p>© 2026 Muhamad Ikhsan</p>
-        <p>Contact me: 
-            <a href="mailto:iksanmohamad39@gmail.com"target="_blank" class="buttonmail">E-Mail</a>
-        </p>
-        <p>Follow me on: 
-            <a href="https://www.linkedin.com/in/muhamad-ikhsan-3b251a206/" target="_blank" class="button">LinkedIn</a>
-        </p>
+            <article class="featured-project">
+                <div class="featured-badge">Work Experience • Interactive 3D Platform</div>
+                <div class="featured-header">
+                    <div>
+                        <h3>PLACE Technologies — Interactive 3D Housing Platform</h3>
+                        <p class="featured-role">Unity Developer & Technical Artist</p>
+                    </div>
+                    <a href="https://placetechnologies.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                        Visit PLACE Technologies
+                    </a>
+                </div>
+
+                <div class="featured-content">
+                    <p>
+                        Contributed as a <strong>Unity Developer & Technical Artist</strong> in developing an interactive web-based 3D housing simulation platform (<strong>PLACE / PLACE Play</strong>) that bridges property developers, modular builders, and housing companies with prospective home buyers—allowing buyers to explore and experience unbuilt homes directly in their browser before construction begins.
+                    </p>
+
+                    <div class="featured-highlights">
+                        <div class="highlight-item">
+                            <strong>Real-Time Home Customization</strong>
+                            <span>Engineered interactive tools allowing buyers to customize exterior & interior paint colors, materials, finishes, room dimensions, and interior decor in real time.</span>
+                        </div>
+                        <div class="highlight-item">
+                            <strong>Technical Art & 3D Pipeline</strong>
+                            <span>Optimized architectural models (Revit/3D assets), Universal Render Pipeline (URP) lighting, shaders, and WebGL performance for smooth browser rendering.</span>
+                        </div>
+                        <div class="highlight-item">
+                            <strong>Virtual Environment & Multiplayer</strong>
+                            <span>Developed interactive spatial features, multi-user walkthrough capabilities (Mirror Networking / Unity Multiplay), and dynamic sun/site visualization.</span>
+                        </div>
+                    </div>
+
+                    <div class="tech-tags" style="margin-bottom: 0;">
+                        <span class="tag">Unity 3D</span>
+                        <span class="tag">Technical Art</span>
+                        <span class="tag">URP & Shaders</span>
+                        <span class="tag">WebGL Optimization</span>
+                        <span class="tag">3D Configurator</span>
+                        <span class="tag">Mirror Networking</span>
+                        <span class="tag">Revit / CAD Pipeline</span>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- Game Projects Section -->
+        <section id="projects">
+            <div class="section-header">
+                <h2>Game Development Projects</h2>
+                <p>Commercial titles, multiplayer systems, and independent games I have built and contributed to.</p>
+            </div>
+
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <article class="project-card">
+                    <div class="project-image-wrapper">
+                        <img src="images/mobilesummoners.png" alt="Mobile Summoner Gameplay Screenshot">
+                    </div>
+                    <div class="project-body">
+                        <h3 class="project-title">Mobile Summoner (WisGames)</h3>
+                        <p class="project-desc">
+                            A side-scrolling 2D strategy adventure where players summon heroes across races and classes to battle opposing forces.
+                        </p>
+                        <p class="project-desc">
+                            Developed core gameplay mechanics, custom VFX/SFX, REST API online data synchronization, and real-time multiplayer integration using Photon.
+                        </p>
+                        <div class="tech-tags">
+                            <span class="tag">Unity 2D</span>
+                            <span class="tag">Photon Multiplayer</span>
+                            <span class="tag">VFX / SFX</span>
+                            <span class="tag">REST API</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://play.google.com/store/apps/details?id=com.wisgames.mobilesummoners" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View Store</a>
+                            <a href="https://www.youtube.com/watch?v=gsYuRqNem-A&list=PL2JQX8lTwWPtwQrBN8OXYdvAW9_LIyXVR&index=126" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Watch Preview</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 2 -->
+                <article class="project-card">
+                    <div class="project-image-wrapper">
+                        <img src="images/fallofbali.jpg" alt="Fall of Bali Gameplay Screenshot">
+                    </div>
+                    <div class="project-body">
+                        <h3 class="project-title">Fall of Bali (SengkalaDev)</h3>
+                        <p class="project-desc">
+                            A 19th-century historical grand strategy game set in Bali amidst warring kingdoms and the rising threat of imperialism.
+                        </p>
+                        <p class="project-desc">
+                            Engineered core strategy mechanics, dynamic audio systems, AI unit behaviors, and complex state event management.
+                        </p>
+                        <div class="tech-tags">
+                            <span class="tag">Unity</span>
+                            <span class="tag">AI Systems</span>
+                            <span class="tag">State Machine</span>
+                            <span class="tag">Steam</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://store.steampowered.com/app/2105440/Fall_of_Bali/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View on Steam</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 3 -->
+                <article class="project-card">
+                    <div class="project-image-wrapper">
+                        <img src="images/temukung.jpg" alt="Temukung: Cultivation in Drylands Screenshot">
+                    </div>
+                    <div class="project-body">
+                        <h3 class="project-title">Temukung: Cultivation in Drylands</h3>
+                        <p class="project-desc">
+                            A historical resource and farming management game set in Timor from the mid-19th century through World War II.
+                        </p>
+                        <p class="project-desc">
+                            Built core simulation gameplay, AI unit logic, audio pipelines, and narrative state event systems.
+                        </p>
+                        <div class="tech-tags">
+                            <span class="tag">Unity</span>
+                            <span class="tag">Simulation Logic</span>
+                            <span class="tag">AI Behavior</span>
+                            <span class="tag">Steam</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://store.steampowered.com/app/2892820/TemukungCultivation_in_Drylands/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View on Steam</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 4 -->
+                <article class="project-card">
+                    <div class="project-image-wrapper">
+                        <img src="images/sttd.jpg" alt="Seven Times To Die Gameplay Screenshot">
+                    </div>
+                    <div class="project-body">
+                        <h3 class="project-title">Seven Times To Die</h3>
+                        <p class="project-desc">
+                            A Roguelike Deck-Building title expanded with full cooperative/competitive online multiplayer functionality.
+                        </p>
+                        <p class="project-desc">
+                            Implemented Photon Fusion 2 networking—synchronizing player movement, inputs, enemy AI, abilities, spells, and multi-phase boss battles.
+                        </p>
+                        <div class="tech-tags">
+                            <span class="tag">Photon Fusion 2</span>
+                            <span class="tag">Netcode Sync</span>
+                            <span class="tag">Boss AI</span>
+                            <span class="tag">Steam</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://store.steampowered.com/app/3090830/Seven_Times_To_Die/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View on Steam</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 5 -->
+                <article class="project-card">
+                    <div class="project-image-wrapper">
+                        <img src="images/thepeak.jpg" alt="The Peak Gameplay Screenshot">
+                    </div>
+                    <div class="project-body">
+                        <h3 class="project-title">The Peak (Solo Project)</h3>
+                        <p class="project-desc">
+                            A physics-driven 2D precision platformer where you play as a stone ascending toward the summit using trajectory controls and collectible elements.
+                        </p>
+                        <p class="project-desc">
+                            Designed and programmed the entire game end-to-end, including trajectory physics, level design, and elemental mechanics.
+                        </p>
+                        <div class="tech-tags">
+                            <span class="tag">Solo Dev</span>
+                            <span class="tag">2D Physics</span>
+                            <span class="tag">Game Design</span>
+                            <span class="tag">Itch.io</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://gostheddev.itch.io/the-peak" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Play on Itch.io</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 6 -->
+                <article class="project-card">
+                    <div class="project-image-wrapper">
+                        <img src="images/kittycat.jpeg" alt="Hyper Casual WebGL Game Screenshot">
+                    </div>
+                    <div class="project-body">
+                        <h3 class="project-title">Hyper-Casual WebGL Collection</h3>
+                        <p class="project-desc">
+                            Lightweight WebGL mini-games embedded inside a multi-game mobile companion platform.
+                        </p>
+                        <p class="project-desc">
+                            Developed fast-paced gameplay loops, optimized WebGL visual effects, and API-driven pop-up reward systems.
+                        </p>
+                        <div class="tech-tags">
+                            <span class="tag">Unity WebGL</span>
+                            <span class="tag">VFX</span>
+                            <span class="tag">API Integration</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://play.google.com/store/apps/details?id=com.wiswis" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View App</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 7 -->
+                <article class="project-card">
+                    <div class="project-image-wrapper">
+                        <div class="no-image-placeholder">
+                            <span>♠ ♥ ♦ ♣</span>
+                            <span>Multiplayer Card Game</span>
+                        </div>
+                    </div>
+                    <div class="project-body">
+                        <h3 class="project-title">Multiplayer Board & Card Game</h3>
+                        <p class="project-desc">
+                            An online social card game allowing players to create or join rooms and compete using non-monetized virtual chips.
+                        </p>
+                        <p class="project-desc">
+                            Built room matchmaking and real-time state sync with Photon Fusion, match history tracking, audio systems, and backend API data management.
+                        </p>
+                        <div class="tech-tags">
+                            <span class="tag">Photon Fusion</span>
+                            <span class="tag">Room Matchmaking</span>
+                            <span class="tag">Backend API</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <h3>Let's Build Something Together</h3>
+        <p>Open for Unity Development, Technical Art, and Interactive 3D simulation projects.</p>
+        <div class="footer-links">
+            <a href="mailto:iksanmohamad39@gmail.com" class="btn btn-primary">Email Me</a>
+            <a href="https://www.linkedin.com/in/muhamad-ikhsan-3b251a206/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn Profile</a>
+        </div>
+        <p class="copyright">© 2026 Muhamad Ikhsan. All rights reserved.</p>
     </footer>
+
 </body>
 </html>
